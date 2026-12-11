@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/*
+  СмакоПлан — палітра: Moss · Olive · Egg Shell · Linen · Mahogany.
+  Замість правки сотень класів ми підміняємо самі шкали Tailwind:
+    emerald → мохово-оливкові зелені (акценти, кнопки)
+    zinc    → теплі лляні/червонодеревні нейтральні (текст, рамки, фони)
+    rose    → махагоні (обране, серце)
+    amber   → теплий мед (зірки рейтингу, застереження)
+*/
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #f0e9dd;
+  --color-linen: #e6d9c5;
+  --color-paper: #fbf8f2;
+
+  --color-emerald-50: #f3f4ec;
+  --color-emerald-100: #e6e8d8;
+  --color-emerald-200: #d1d4b9;
+  --color-emerald-300: #b7ba98;
+  --color-emerald-400: #9b9879;
+  --color-emerald-500: #82826a;
+  --color-emerald-600: #727259;
+  --color-emerald-700: #6a6a53;
+  --color-emerald-800: #565641;
+  --color-emerald-900: #3f3f31;
+  --color-emerald-950: #2a2a21;
+
+  --color-zinc-50: #f8f4ed;
+  --color-zinc-100: #ede7db;
+  --color-zinc-200: #e4dac9;
+  --color-zinc-300: #ddccb7;
+  --color-zinc-400: #a08f80;
+  --color-zinc-500: #7d6a5f;
+  --color-zinc-600: #67524a;
+  --color-zinc-700: #5a443d;
+  --color-zinc-800: #4d342d;
+  --color-zinc-900: #3a2621;
+  --color-zinc-950: #261815;
+
+  --color-rose-50: #f6ece8;
+  --color-rose-100: #ecd8d1;
+  --color-rose-200: #dfc0b6;
+  --color-rose-600: #4d342d;
+  --color-rose-700: #3e2822;
+
+  --color-amber-50: #f8f0e0;
+  --color-amber-300: #e2c48f;
+  --color-amber-500: #c28e3f;
+  --color-amber-700: #8a5f22;
+  --color-amber-800: #6e4a1a;
+  --color-amber-900: #5a3d14;
+
+  --animate-rise: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.5s ease-out both;
+  --animate-pop: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  /* Закриття модальних вікон (див. src/hooks/useModalTransition.ts) */
+  --animate-fade-out: fade-out 0.2s ease-in both;
+  --animate-sink: sink 0.2s ease-in both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes sink {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(10px) scale(0.98); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-zinc-900);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-emerald-700);
+    box-shadow: 0 0 0 4px rgb(106 106 83 / 0.16);
+    outline: none;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-emerald-700);
+  }
+}
+
+/* ---------- Єдина система кнопок ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    line-height: 1;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+      box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.78rem;
+    gap: 0.375rem;
+  }
+  .btn-lg {
+    height: 2.5rem;
+    padding: 0 1.25rem;
+    font-size: 0.875rem;
+  }
+  .btn-primary {
+    background-color: var(--color-emerald-700);
+    color: #fff;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-emerald-800);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 6px 14px -8px rgb(106 106 83 / 0.8);
+  }
+  .btn-dark {
+    background-color: var(--color-zinc-800);
+    color: #fff;
+  }
+  .btn-dark:hover:not(:disabled) {
+    background-color: var(--color-zinc-900);
+  }
+  .btn-secondary {
+    background-color: var(--color-paper);
+    color: var(--color-zinc-800);
+    border: 1px solid var(--color-zinc-300);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-zinc-100);
+    border-color: var(--color-emerald-400);
+  }
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-zinc-700);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-zinc-100);
+  }
+
+  /* Картка / поверхня */
+  .surface {
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-zinc-200);
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgb(77 52 45 / 0.04);
+  }
+
+  /* Серце «обране» */
+  .heart-pop svg {
+    animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Плавний тонкий скролбар у стилі палітри */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-zinc-300) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Горизонтальна прокрутка без видимої смуги (вкладки типу страви на вузьких екранах). */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Курсор у полі коду відновлення пароля. */
+@keyframes code-caret-blink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.code-caret {
+  animation: code-caret-blink 1s step-end infinite;
+}
+
+/* Власна кнопка «показати пароль» замість вбудованої в Edge — щоб не було двох «очей». */
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+
+/* ---------- Блискітки за курсором (див. CursorEffects.tsx) ---------- */
+.cursor-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.cursor-sparkle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.cursor-sparkle svg {
+  display: block;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-sparkles {
+    display: none;
+  }
+}
+
+
